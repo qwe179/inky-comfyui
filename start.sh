@@ -1,6 +1,7 @@
 #!/bin/bash
 # RunPod(hearmeman 템플릿) 시작 때 Container Start Command가 이 파일을 받아 백그라운드로 실행한다.
 # 하는 일: 곡 목록 워크플로·노드 받기 → YuE2 체크포인트 받기 → ComfyUI가 켜지면 최신으로 업데이트 → ComfyUI 재시작.
+# 곡 자동 압축: /ComfyUI/output/audio/의 flac이 새로 생기면 30초 안에 /ComfyUI/output/songs.zip을 다시 묶는다(곡이 나올 때마다 갱신).
 # 로그는 /tmp/extra_models.log, 마지막 줄에 업데이트된 ComfyUI 커밋이 남는다.
 
 until [ -d /ComfyUI/models ]; do sleep 5; done
@@ -11,6 +12,9 @@ for w in audio_yue2_song_list audio_stable_audio_3_song_list audio_stable_audio_
   wget -q -O /ComfyUI/user/default/workflows/$w.json $R/workflows/$w.json
 done
 wget -q -O /ComfyUI/custom_nodes/inky_song_list.py $R/custom_nodes/inky_song_list.py
+
+# 곡 자동 압축 (zip 명령이 없는 Pod도 있어서 파이썬으로 묶는다)
+wget -q -O /ComfyUI/zip_songs.sh $R/zip_songs.sh && (nohup bash /ComfyUI/zip_songs.sh > /tmp/zip_songs.log 2>&1 &)
 
 # Stable Audio 3 Medium (공식 템플릿 기본 구성, 합계 약 13.9GB): 체크포인트 + 텍스트 인코더 2개
 wget -c -P /ComfyUI/models/checkpoints https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/checkpoints/stable_audio_3_medium.safetensors
