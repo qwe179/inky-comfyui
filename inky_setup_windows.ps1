@@ -25,7 +25,7 @@ Say "2/8 프로그램 설치 (ffmpeg, 파이썬, Git, 크롬, 구글 드라이�
 foreach ($id in "Gyan.FFmpeg", "Python.Python.3.12", "Git.Git", "Google.Chrome", "Google.GoogleDrive") {
     $chrome = @("$env:ProgramFiles\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe", "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe")
     if ($id -eq "Google.Chrome" -and ($chrome | Where-Object { Test-Path $_ })) { Write-Host "  있음: $id"; continue }  # 직접 깐 크롬
-    winget list -e --id $id *> $null
+    winget list -e --id $id --accept-source-agreements *> $null
     if ($LASTEXITCODE -eq 0) { Write-Host "  있음: $id"; continue }
     Write-Host "  설치: $id"
     winget install -e --id $id --accept-source-agreements --accept-package-agreements --silent
