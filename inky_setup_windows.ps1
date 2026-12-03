@@ -12,7 +12,7 @@ $cands = @()
 $cfg = "$env:APPDATA\ComfyUI\config.json"  # ComfyUI Desktop이 설치 때 고른 폴더를 여기 적어 둔다
 if (Test-Path $cfg) { try { $cands += (Get-Content $cfg -Raw | ConvertFrom-Json).basePath } catch {} }
 $docs = [Environment]::GetFolderPath("MyDocuments")  # OneDrive 문서 폴더일 수도 있음
-$cands += "$docs\ComfyUI", "$env:USERPROFILE\Documents\ComfyUI", "$env:USERPROFILE\OneDrive\Documents\ComfyUI", "$env:USERPROFILE\ComfyUI", "C:\ComfyUI", "D:\ComfyUI"
+$cands += "$env:LOCALAPPDATA\Comfy-Desktop\ComfyUI-Shared", "$docs\ComfyUI", "$env:USERPROFILE\Documents\ComfyUI", "$env:USERPROFILE\OneDrive\Documents\ComfyUI", "$env:USERPROFILE\ComfyUI", "C:\ComfyUI", "D:\ComfyUI"
 $comfy = $cands | Where-Object { $_ -and (Test-Path "$_\custom_nodes") } | Select-Object -First 1
 if (-not $comfy) {
     $comfy = Read-Host "ComfyUI 폴더를 못 찾았어요. ComfyUI Desktop 설치 때 고른 폴더 경로를 붙여 넣어 주세요 (custom_nodes 폴더가 있는 곳)"
@@ -73,7 +73,7 @@ if (-not $img) {
 }
 if (-not $img) { $img = Read-Host "inky-images 폴더를 못 찾았어요. 경로를 붙여 넣어 주세요 (예: G:\내 드라이브\inky-images)" }
 Write-Host "이미지 폴더: $img"
-@{ images = $img; comfy_output = "$comfy\output\audio" } | ConvertTo-Json | Set-Content -Encoding UTF8 "C:\youtube\tools\auto_config.local.json"
+@{ images = $img; comfy_output = $(if (Test-Path "$env:LOCALAPPDATA\Comfy-Desktop\ComfyUI-Shared\output") { "$env:LOCALAPPDATA\Comfy-Desktop\ComfyUI-Shared\output\audio" } else { "$comfy\output\audio" }) } | ConvertTo-Json | Set-Content -Encoding UTF8 "C:\youtube\tools\auto_config.local.json"
 
 # 6) 유튜브 로그인
 Say "7/8 유튜브 로그인"
