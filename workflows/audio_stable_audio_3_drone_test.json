@@ -285,7 +285,7 @@
     "Node name for S&R": "SongListPick"
    },
    "widgets_values": [
-    "# 곡 이름 | 스타일 | 초  (참고 채널 흉내 시험, output/audio/test/에 저장돼 라이브러리로 안 감)\ntest/drone_d_1_%month%%day% | Dark ambient, one endless sub-bass drone on D, deep detuned analog synth with rich harmonics slowly beating, heavy low rumble, distant muffled choir-like pad in D minor drifting in and out, no melody, beatless, no percussion, static and hypnotic, warm dark lowpassed sound | 360\ntest/drone_d_2_%month%%day% | Deep focus dark ambient, massive low organ-like drone holding a single D note, thick and warm sub bass, soft wordless vocal pad far in the background changing chords very slowly, dark muffled tone, almost mono, beatless, steady and unchanging | 360\ntest/drone_d_3_%month%%day% | Cathedral-dark drone ambient, ultra low D drone with layered slightly detuned oscillators, brown noise rumble underneath, faint ethereal pad harmonics, no rhythm, no bells, no field sounds, slow evolving, deep and heavy | 360",
+    "# 곡 이름 | 스타일 | 초  (낮은 D 드론 시험 v2: 합창·패드·배음 말 뺌. output/audio/test/에 저장)\ntest/drone_d_v2_1_%month%%day% | dark ambient, deep low sub bass drone on a single low D note, slow detuned beating, heavy dark low rumble underneath, muffled and lowpassed, static and unchanging, no melody, no choir, no drums | 360\ntest/drone_d_v2_2_%month%%day% | dark ambient, massive low organ drone holding one low D note, thick warm sub bass, dark muffled tone, almost mono, steady and unchanging, no melody, no choir, no drums | 360\ntest/drone_d_v2_3_%month%%day% | dark ambient, ultra low D drone with layered slightly detuned low oscillators, deep brown noise rumble, muffled and heavy, static, no melody, no choir, no drums | 360",
     0,
     "increment"
    ]
