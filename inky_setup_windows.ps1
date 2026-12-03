@@ -8,7 +8,12 @@ function RefreshPath { $env:Path = [Environment]::GetEnvironmentVariable("Path",
 
 # 1) ComfyUI 폴더 찾기
 Say "1/8 ComfyUI 폴더 찾기"
-$comfy = @("$env:USERPROFILE\Documents\ComfyUI", "$env:USERPROFILE\ComfyUI", "C:\ComfyUI") | Where-Object { Test-Path "$_\custom_nodes" } | Select-Object -First 1
+$cands = @()
+$cfg = "$env:APPDATA\ComfyUI\config.json"  # ComfyUI Desktop이 설치 때 고른 폴더를 여기 적어 둔다
+if (Test-Path $cfg) { try { $cands += (Get-Content $cfg -Raw | ConvertFrom-Json).basePath } catch {} }
+$docs = [Environment]::GetFolderPath("MyDocuments")  # OneDrive 문서 폴더일 수도 있음
+$cands += "$docs\ComfyUI", "$env:USERPROFILE\Documents\ComfyUI", "$env:USERPROFILE\OneDrive\Documents\ComfyUI", "$env:USERPROFILE\ComfyUI", "C:\ComfyUI", "D:\ComfyUI"
+$comfy = $cands | Where-Object { $_ -and (Test-Path "$_\custom_nodes") } | Select-Object -First 1
 if (-not $comfy) {
     $comfy = Read-Host "ComfyUI 폴더를 못 찾았어요. ComfyUI Desktop 설치 때 고른 폴더 경로를 붙여 넣어 주세요 (custom_nodes 폴더가 있는 곳)"
     if (-not (Test-Path "$comfy\custom_nodes")) { Write-Host "그 폴더에 custom_nodes가 없어요. ComfyUI Desktop을 먼저 설치하고 다시 실행하세요." -ForegroundColor Red; return }
