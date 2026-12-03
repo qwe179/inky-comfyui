@@ -60,7 +60,7 @@ foreach ($m in $models) {
 
 # 4) youtube 저장소
 Say "5/8 youtube 저장소 받기 (GitHub 로그인 창이 뜨면 qwe179 계정으로 로그인)"
-if (Test-Path "C:\youtube\.git") { git -C C:\youtube pull -q } else { git clone https://github.com/qwe179/youtube C:\youtube }
+if (Test-Path "C:\youtube\.git") { git -C C:\youtube pull -q } else { git clone https://qwe179@github.com/qwe179/youtube C:\youtube }
 if (-not (Test-Path "C:\youtube\tools\auto_video.py")) { Write-Host "저장소를 못 받았어요. 로그인 후 다시 실행하세요." -ForegroundColor Red; return }
 
 # 5) 구글 드라이브 이미지 폴더
